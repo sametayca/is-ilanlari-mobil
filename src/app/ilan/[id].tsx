@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { ScrollView } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 
 import { hasErrorKind } from '@/api/client';
 import { Banner } from '@/components/Banner';
@@ -9,6 +9,7 @@ import { JobDetailContent } from '@/components/JobDetailContent';
 import { ErrorState, LoadingState, StateMessage } from '@/components/StateMessage';
 import { jobDetailQuery } from '@/hooks/jobDetailQuery';
 import { useFavorite } from '@/store/favorites';
+import { colors, spacing } from '@/theme';
 
 export default function JobDetailScreen() {
   const { id: idParam } = useLocalSearchParams<{ id: string }>();
@@ -55,6 +56,13 @@ export default function JobDetailScreen() {
         />
       )}
       <JobDetailContent job={job} />
+      {error && job.description === undefined && (
+        <Text style={styles.missingDetail}>İlanın açıklaması bu telefona kaydedilmemiş.</Text>
+      )}
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  missingDetail: { paddingHorizontal: spacing.lg, color: colors.textMuted, fontSize: 15 },
+});
