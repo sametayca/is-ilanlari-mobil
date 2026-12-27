@@ -17,8 +17,12 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: 'İlanlar',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="briefcase-outline" color={color ?? undefined} size={size} />
+          tabBarIcon: ({ focused, size }) => (
+            <Ionicons
+              name={focused ? 'briefcase' : 'briefcase-outline'}
+              color={focused ? colors.primary : colors.textMuted}
+              size={size}
+            />
           ),
         }}
       />
