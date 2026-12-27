@@ -81,4 +81,6 @@ __tests__/    Otomatik testler
 
 ## Denenen ortam ve ekran kaydı
 
-Hedef platform Android'dir. Gerçek telefonda deneme sonucu ve ekran kaydı buraya eklenecek.
+Uygulama gerçek bir Android telefonda, Expo Go (SDK 58) ile denendi. iOS'ta denenmedi.
+
+Ekran kaydı buraya eklenecek.
