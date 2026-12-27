@@ -1,9 +1,8 @@
-import { Text, View } from 'react-native';
+import { JobList } from '@/components/JobList';
+import { useJobs } from '@/hooks/useJobs';
 
 export default function JobsScreen() {
-  return (
-    <View>
-      <Text>İlanlar</Text>
-    </View>
-  );
+  const query = useJobs({ search: '', city: null });
+
+  return <JobList query={query} />;
 }
